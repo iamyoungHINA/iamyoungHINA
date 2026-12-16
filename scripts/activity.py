@@ -13,6 +13,8 @@ DAYS = 12 * 7
 # Count repositories with a primary language, excluding unclassified entries.
 GO_REPOS = 3
 TYPESCRIPT_REPOS = 2
+TOTAL_REPOS = GO_REPOS + TYPESCRIPT_REPOS
+GO_SHARE = round(100 * GO_REPOS / TOTAL_REPOS)
 
 
 class Calendar(HTMLParser):
@@ -70,22 +72,20 @@ def stats(days):
 
 
 def languages():
-    total = GO_REPOS + TYPESCRIPT_REPOS
-    go_share = round(100 * GO_REPOS / total)
     return f'''<text x="28" y="42" class="title">Languages by Repository</text>
 <g transform="translate(95 134)" stroke="black" fill="none">
   <circle r="64"/>
   <circle r="46"/>
-  <circle r="55" stroke-width="18" pathLength="100" stroke-dasharray="{go_share} 100" transform="rotate(-90)"/>
+  <circle r="55" stroke-width="18" pathLength="100" stroke-dasharray="{GO_SHARE} 100" transform="rotate(-90)"/>
 </g>
-<text x="95" y="132" class="number" text-anchor="middle">{total}</text>
+<text x="95" y="132" class="number" text-anchor="middle">{TOTAL_REPOS}</text>
 <text x="95" y="152" class="small" text-anchor="middle">repos</text>
 <circle cx="190" cy="111" r="6"/>
 <text x="207" y="117">Go</text>
-<text x="372" y="117" text-anchor="end" class="number">{go_share}%</text>
+<text x="372" y="117" text-anchor="end" class="number">{GO_SHARE}%</text>
 <circle cx="190" cy="154" r="5.5" stroke="black" stroke-width="1.5" fill="white"/>
 <text x="207" y="160">TypeScript</text>
-<text x="372" y="160" text-anchor="end" class="number">{100 - go_share}%</text>'''
+<text x="372" y="160" text-anchor="end" class="number">{100 - GO_SHARE}%</text>'''
 
 
 def activity(days, width):
@@ -138,6 +138,18 @@ def render(days, mobile):
 '''
 
 
+def update_summary(days):
+    readme = ASSETS.parent / 'README.md'
+    text = readme.read_text(encoding='utf-8')
+    active = sum(count > 0 for _, count in days)
+    total = sum(count for _, count in days)
+    summary = (f'12 weeks · {total:,} contributions · {active} active days · '
+               f'Go {GO_SHARE}% · TypeScript {100 - GO_SHARE}% by repository')
+    updated = re.sub(r'alt="12 weeks · [^"]*"', f'alt="{summary}"', text)
+    if updated != text:
+        readme.write_text(updated, encoding='utf-8')
+
+
 def update():
     request = Request(f'https://github.com/users/{ACCOUNT}/contributions',
                       headers={'Accept-Language': 'en-US', 'User-Agent': 'GitHub-Profile-Worldline'})
@@ -149,6 +161,7 @@ def update():
     ASSETS.mkdir(exist_ok=True)
     for filename, mobile in [('activity.svg', False), ('mobile.svg', True)]:
         (ASSETS / filename).write_text(render(days, mobile), encoding='utf-8')
+    update_summary(days)
 
 
 if __name__ == '__main__':
