@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="704" viewBox="0 0 400 704">
+<title>GitHub activity · 2026-09-24 – 2026-12-16</title>
+<style>
+  text { font: 18px -apple-system, 'Segoe UI', Arial, sans-serif }
+  .title { font-size: 21px; font-weight: 650 }
+  .number { font: bold 20px Consolas, monospace }
+  .small { font: 16px Consolas, monospace }
+</style>
+<rect width="400" height="704" fill="white"/>
+<g fill="none" stroke="black" opacity=".26">
+  <rect x=".5" y=".5" width="399" height="703" rx="7"/>
+  <path d="M0 230H400M0 460H400"/>
+</g>
+<g><text x="28" y="42" class="title">GitHub Stats</text>
+<text x="28" y="86">Contributions</text>
+<text x="370" y="86" class="number" text-anchor="end">417</text>
+<text x="28" y="125">Active days</text>
+<text x="370" y="125" class="number" text-anchor="end">28</text>
+<text x="28" y="164">Longest streak</text>
+<text x="370" y="164" class="number" text-anchor="end">11</text>
+<text x="28" y="203">Daily high</text>
+<text x="370" y="203" class="number" text-anchor="end">67</text></g>
+<g transform="translate(0 230)"><text x="28" y="42" class="title">Languages by Repository</text>
+<g transform="translate(95 134)" stroke="black" fill="none">
+  <circle r="64"/>
+  <circle r="46"/>
+  <circle r="55" stroke-width="18" pathLength="100" stroke-dasharray="60 100" transform="rotate(-90)"/>
+</g>
+<text x="95" y="132" class="number" text-anchor="middle">5</text>
+<text x="95" y="152" class="small" text-anchor="middle">repos</text>
+<circle cx="190" cy="111" r="6"/>
+<text x="207" y="117">Go</text>
+<text x="372" y="117" text-anchor="end" class="number">60%</text>
+<circle cx="190" cy="154" r="5.5" stroke="black" stroke-width="1.5" fill="white"/>
+<text x="207" y="160">TypeScript</text>
+<text x="372" y="160" text-anchor="end" class="number">40%</text></g>
+<g transform="translate(0 460)"><text x="28" y="42" class="title">Contribution Activity</text>
+<text x="28" y="74" text-anchor="start" class="small">24 Sep 2026 – 16 Dec 2026</text>
+<path d="M28 109H372" stroke="black" opacity=".18" stroke-dasharray="3 5"/>
+<path d="M28 161H372" stroke="black" opacity=".18" stroke-dasharray="3 5"/>
+<path d="M28 213H372" stroke="black" opacity=".18" stroke-dasharray="3 5"/>
+<polyline points="28.0,213.0 32.1,213.0 36.3,213.0 40.4,213.0 44.6,213.0 48.7,213.0 52.9,213.0 57.0,213.0 61.2,213.0 65.3,213.0 69.4,213.0 73.6,213.0 77.7,213.0 81.9,213.0 86.0,213.0 90.2,213.0 94.3,213.0 98.5,205.2 102.6,211.4 106.7,213.0 110.9,213.0 115.0,213.0 119.2,209.9 123.3,209.9 127.5,213.0 131.6,213.0 135.8,213.0 139.9,191.3 144.0,189.7 148.2,203.7 152.3,202.1 156.5,206.8 160.6,213.0 164.8,213.0 168.9,213.0 173.1,213.0 177.2,213.0 181.3,213.0 185.5,213.0 189.6,213.0 193.8,213.0 197.9,213.0 202.1,213.0 206.2,213.0 210.4,213.0 214.5,211.4 218.7,205.2 222.8,213.0 226.9,200.6 231.1,182.0 235.2,199.0 239.4,194.4 243.5,152.5 247.7,206.8 251.8,109.0 256.0,166.4 260.1,158.7 264.2,158.7 268.4,130.7 272.5,213.0 276.7,213.0 280.8,213.0 285.0,213.0 289.1,213.0 293.3,213.0 297.4,213.0 301.5,211.4 305.7,213.0 309.8,213.0 314.0,213.0 318.1,213.0 322.3,213.0 326.4,213.0 330.6,213.0 334.7,213.0 338.8,213.0 343.0,213.0 347.1,213.0 351.3,213.0 355.4,205.2 359.6,202.1 363.7,208.3 367.9,175.7 372.0,208.3" fill="none" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="28.0" cy="213.0" r="3.5"/>
+<circle cx="372.0" cy="208.3" r="3.5"/></g>
+</svg>

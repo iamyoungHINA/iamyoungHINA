@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="136" viewBox="0 0 440 136">
+  <title>Hi, I'm Xiang Li.</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .cursor { animation: type 1.25s steps(17) both }
+      @keyframes type { from { transform: translateX(-255px) } to { transform: translateX(0) } }
+    }
+  </style>
+  <rect width="440" height="136" fill="white"/>
+  <g fill="black" font-family="'Cascadia Code', Consolas, monospace">
+    <text x="92" y="50" font-size="25" font-weight="bold" textLength="255" lengthAdjust="spacingAndGlyphs">Hi, I'm Xiang Li.</text>
+    <g class="cursor">
+      <rect x="348" y="24" width="270" height="33" fill="white"/>
+      <path d="M350 29v25" stroke="black" stroke-width="2"/>
+    </g>
+    <g font-size="15" text-anchor="middle">
+      <text x="126" y="93">@iamyoungHINA</text>
+      <text x="327" y="93">1.048596</text>
+    </g>
+  </g>
+  <g stroke="black" fill="none" stroke-width="1.15">
+    <path d="M202 88H216C233 88 236 76 247 76S263 88 277 88H283"/>
+    <path d="M216 88C233 88 236 100 247 100S263 88 277 88"/>
+    <path d="M216 88C232 88 237 95 247 88S263 88 277 88"/>
+  </g>
+</svg>
