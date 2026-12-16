@@ -19,11 +19,16 @@ jobs:
       - run: python3 scripts/activity.py
       - name: Publish activity cards
         run: |
-          git add README.md assets/activity.svg assets/mobile.svg assets/explore.svg
-          if git diff --cached --quiet; then
-            exit 0
-          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update GitHub activity'
+          git add assets/activity.svg assets/mobile.svg assets/explore.svg
+          if ! git diff --cached --quiet; then
+            git commit -m 'Generate GitHub activity cards'
+            revision=$(git rev-parse HEAD)
+            sed -Ei "s|@[0-9a-f]{40}/assets/|@$revision/assets/|g" README.md
+          fi
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh profile activity links and totals'
+          fi
           git push

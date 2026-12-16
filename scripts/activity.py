@@ -1,7 +1,6 @@
 """Draw 12 weeks of daily activity from the public GitHub calendar."""
 
 from datetime import date, timedelta
-from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -208,7 +207,7 @@ def explorer(days):
 '''
 
 
-def update_summary(days, version):
+def update_summary(days):
     readme = ASSETS.parent / 'README.md'
     text = readme.read_text(encoding='utf-8')
     active = sum(count > 0 for _, count in days)
@@ -216,8 +215,6 @@ def update_summary(days, version):
     summary = (f'12 weeks · {total:,} contributions · {active} active days · '
                f'Go {GO_SHARE}% · TypeScript {100 - GO_SHARE}% by repository')
     updated = re.sub(r'alt="12 weeks · [^"]*"', f'alt="{summary}"', text)
-    updated = re.sub(r'(/assets/(?:activity|mobile|explore)\.svg)(?:\?v=[a-f0-9]+)?',
-                     rf'\g<1>?v={version}', updated)
     if updated != text:
         readme.write_text(updated, encoding='utf-8')
 
@@ -235,7 +232,7 @@ def update():
         (ASSETS / filename).write_text(render(days, mobile), encoding='utf-8')
     svg = explorer(days)
     (ASSETS / 'explore.svg').write_text(svg, encoding='utf-8')
-    update_summary(days, sha256(svg.encode()).hexdigest()[:10])
+    update_summary(days)
 
 
 if __name__ == '__main__':
