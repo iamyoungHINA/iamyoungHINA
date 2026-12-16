@@ -1,0 +1,31 @@
+text { font: 18px -apple-system, 'Segoe UI', Arial, sans-serif }
+.title { font-size: 21px; font-weight: 650 }
+.number { font: bold 20px Consolas, monospace }
+.small { font: 16px Consolas, monospace }
+.go-count, .ts-count { display: none }
+.pulse { opacity: 0 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .row { animation: arrive .45s ease-out backwards }
+  .go-arc { animation: sweep 1.1s cubic-bezier(.25,.7,.32,1) backwards }
+  .trace { animation: draw 1.7s ease-in-out backwards }
+  .endpoint { animation: appear .3s 1.5s backwards }
+  .pulse { animation: ripple 3.8s 1.8s ease-out infinite }
+}
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(5px) }
+}
+@keyframes sweep {
+  from { stroke-dasharray: 0 100 }
+}
+@keyframes draw {
+  from { stroke-dasharray: 0 1 }
+  to { stroke-dasharray: 1 1 }
+}
+@keyframes appear {
+  from { opacity: 0 }
+}
+@keyframes ripple {
+  0% { opacity: .6; transform: scale(1) }
+  42%, 100% { opacity: 0; transform: scale(3.3) }
+}

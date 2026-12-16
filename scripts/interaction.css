@@ -1,0 +1,40 @@
+/* The two viewBoxes share the same data and switch at phone width. */
+.card { user-select: none; touch-action: pan-y pinch-zoom }
+.mobile { display: none }
+@media (max-width: 600px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  .mobile { display: block }
+  .desktop { display: none }
+}
+.row, .lang, .go-arc, .ts-arc { cursor: pointer }
+.row, .lang, .day { outline: none }
+.day { cursor: crosshair }
+.readout, .active, .streak { opacity: 0 }
+.row:is(:hover, :focus-visible) rect { fill: black }
+.row:is(:hover, :focus-visible) text { fill: white }
+.card:has(.stat-0:is(:hover, :focus-visible)) .trace { stroke-width: 3.5 }
+.card:has(.stat-1:is(:hover, :focus-visible)) .active { opacity: 1 }
+.card:has(.stat-2:is(:hover, :focus-visible)) .streak { opacity: .1 }
+.card:has(.stat-3:is(:hover, :focus-visible)) .peak { opacity: 1; r: 6px }
+.card:has(.stat-3:is(:hover, :focus-visible)) .peak-label { opacity: 1 }
+.peak-label { opacity: 0 }
+.chart:has(.day:hover) .period,
+.chart:has(.day:focus-visible) .period { visibility: hidden }
+.day:hover .readout,
+.chart:not(:has(.day:hover)) .day:focus-visible .readout { opacity: 1 }
+.card:has(.day:is(:hover, :focus-visible), .row:is(:hover, :focus-visible)) .trace {
+  stroke-dasharray: none !important;
+}
+.chart:has(.day:is(:hover, :focus-visible)) .endpoint { visibility: hidden }
+
+.languages:has(.go:hover, .go-arc:hover, .go:focus-visible) .go-count,
+.languages:has(.ts:hover, .ts-arc:hover, .ts:focus-visible) .ts-count { display: inline }
+.languages:has(.lang:hover, .lang:focus-visible, .go-arc:hover, .ts-arc:hover) .overall { display: none }
+.languages:has(.go:hover, .go-arc:hover, .go:focus-visible) .go-arc { stroke-width: 26 }
+.languages:has(.ts:hover, .ts-arc:hover, .ts:focus-visible) .ring-outline { stroke-width: 27 }
+.languages:has(.ts:hover, .ts-arc:hover, .ts:focus-visible) .ts-arc { stroke-width: 25 }
+.languages:has(.go:hover, .go-arc:hover, .go:focus-visible) .go rect,
+.languages:has(.ts:hover, .ts-arc:hover, .ts:focus-visible) .ts rect { fill: black; fill-opacity: .08 }
+@media (prefers-reduced-motion: no-preference) {
+  .trace, .go-arc, .ts-arc, .ring-outline { transition: stroke-width .18s ease-out }
+  .active, .streak, .peak-label { transition: opacity .16s }
+}

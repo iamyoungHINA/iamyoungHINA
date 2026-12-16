@@ -21,10 +21,10 @@
 -->
 
 <div align="center">
-  <a href="https://cdn.jsdelivr.net/gh/iamyoungHINA/iamyoungHINA@main/assets/activity.svg">
+  <a href="https://cdn.jsdelivr.net/gh/iamyoungHINA/iamyoungHINA@main/assets/explore.svg?v=9764f2104c" title="Explore daily contributions and languages">
     <picture>
-      <source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/iamyoungHINA/iamyoungHINA@main/assets/mobile.svg">
-      <img width="100%" src="https://cdn.jsdelivr.net/gh/iamyoungHINA/iamyoungHINA@main/assets/activity.svg" alt="12 weeks · 420 contributions · 28 active days · Go 60% · TypeScript 40% by repository">
+      <source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/iamyoungHINA/iamyoungHINA@main/assets/mobile.svg?v=9764f2104c">
+      <img width="100%" src="https://cdn.jsdelivr.net/gh/iamyoungHINA/iamyoungHINA@main/assets/activity.svg?v=9764f2104c" alt="12 weeks · 421 contributions · 28 active days · Go 60% · TypeScript 40% by repository">
     </picture>
   </a>
 </div>
