@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Xiang Li · Worldline</title>
+<style>
+@font-face{font-family:Instrument;src:url(data:font/woff2;base64,SERIF_FONT)}
+@font-face{font-family:Instrument;src:url(data:font/woff2;base64,ITALIC_FONT);font-style:italic}
+@font-face{font-family:Plex;src:url(data:font/woff2;base64,MONO_FONT)}
+:root{--paper:#080808;--white:#f5f5f3;--sub:#ababab;--line:#303030;--mono:Plex,Consolas,monospace;--serif:Instrument,Georgia,serif;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:85px}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{background:var(--paper);color:var(--white);font:14px/1.5 var(--mono);overflow-x:hidden}
+::selection{background:white;color:black}
+button,a{color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;background:none;font:inherit;padding:0;cursor:pointer}
+a{text-decoration:none}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1px dashed #fff;outline-offset:4px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(85%,1224px);margin:auto}
+header{position:sticky;z-index:5;top:0;background:#080808dd;backdrop-filter:blur(16px)}
+header .wrap,nav,.brand,nav a,.prompt,.divergence,.controls,.chapter,.captions,footer,.toplink{display:flex;align-items:center}
+header .wrap,footer,.captions,.chapter{justify-content:space-between}
+header .wrap{height:76px;border-bottom:1px solid var(--line)}
+.brand{gap:13px;font-size:15px;letter-spacing:-.04em}
+.brand svg{width:42px;stroke-width:1.45}
+.brand .trace{animation:follow 9.52s linear infinite}
+.brand.paused .trace{animation-play-state:paused}
+@keyframes follow{to{stroke-dashoffset:-100}}
+nav{gap:clamp(20px,3.5vw,54px);font-size:13px;color:#b9b9b9}
+nav a,.toplink{gap:8px;position:relative;transition:color .25s}
+nav a:last-child{color:white}
+nav a:after,.toplink:after{content:'';position:absolute;bottom:-6px;background:currentColor;height:1px;width:100%;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.2,.7,.1,1)}
+nav a:hover:after,.toplink:hover:after{transform:scaleX(1);transform-origin:left}
+nav a:hover,.toplink:hover{color:white}
+#intro{position:relative;isolation:isolate;height:clamp(465px,65svh,680px);display:flex;align-items:center}
+#space{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#sculpture{position:absolute;inset:0 -6% 0 38%;outline-offset:-8px;touch-action:pan-y;user-select:none;cursor:grab}
+.mainTitle{pointer-events:none;z-index:1;margin-top:-2%;width:50%}
+.prompt{gap:11px;font-size:clamp(14px,1.15vw,17px);color:#c0c0c0;letter-spacing:.01em}
+.prompt b{font-weight:400;color:white;font-size:1.3em;line-height:1}
+.prompt:after{content:'';width:.53em;height:1.1em;background:#dedede;margin-left:-5px;animation:caret 1.35s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+h1{font:normal clamp(116px,12.5vw,185px)/1.13 var(--serif);letter-spacing:-.046em;white-space:nowrap;margin:12px 0 32px -.03em}
+h1 i{font-weight:400;letter-spacing:-.045em;margin-left:.085em}
+h1 span{display:inline-block;animation:rise .9s cubic-bezier(.18,.8,.18,1) both}
+h1 span:nth-child(2){animation-delay:.09s}
+@keyframes rise{from{opacity:0;transform:translateY(.2em);filter:blur(5px)}}
+.divergence{gap:16px;color:#a2a2a2;letter-spacing:.16em;font-size:11px}
+.divergence output{font-size:15px;letter-spacing:.09em;color:#ededed}
+.divergence:before{content:'';height:1px;width:40px;background:currentColor}
+.divergence .sep{height:12px;width:1px;background:#535353}
+.controls{position:absolute;right:0;bottom:25px;gap:9px;z-index:1;user-select:none}
+.controls button{height:37px;width:37px;display:grid;place-items:center;color:#d2d2d2;border:1px solid #393939;border-radius:50%;transition:background .2s,color .2s,border-color .2s}
+.controls button:hover{background:var(--white);color:var(--paper);border-color:var(--white)}
+.controls .pause{border:none;margin-right:1px}
+#scene{font-size:12px;letter-spacing:.02em;margin-right:8px;color:#c8c8c8}
+#scene:before{content:'./';color:#797979}
+#cursor{pointer-events:none;position:fixed;z-index:10;top:0;left:0;transform:translate(-100px,-100px);mix-blend-mode:difference}
+#cursor span{display:grid;place-items:center;border-radius:50%;background:#fff;color:#000;width:56px;height:56px;transform:translate(-50%,-50%) scale(0);transition:transform .25s;letter-spacing:.06em;font:12px var(--mono)}
+#cursor.on span{transform:translate(-50%,-50%) scale(1)}
+#cursor.down span{transform:translate(-50%,-50%) scale(.65)}
+@media(hover:hover) and (pointer:fine){#sculpture{cursor:none}}
+.scroll{position:absolute;bottom:29px;left:0;color:#999;display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.13em}
+.scroll svg{transition:transform .3s}
+.scroll:hover svg{transform:translateY(5px)}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.metric{display:flex;flex-direction:column;text-align:left;padding:clamp(24px,2.6vw,39px) 0;position:relative;isolation:isolate;transition:color .3s;align-items:flex-start}
+.metric:not(:first-child){padding-left:15%}
+.metric:not(:first-child):before{position:absolute;content:'';inset:21% auto 21% 0;background:var(--line);width:1px}
+.metric:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:#fff;transform:scaleX(0);transition:transform .35s;transform-origin:left}
+.metric:hover:after,.metric[aria-pressed=true]:after{transform:scaleX(1)}
+.metric .label{font-size:clamp(12px,1vw,14px);color:var(--sub);transition:color .25s;white-space:nowrap}
+.metric:is(:hover,[aria-pressed=true]) .label{color:white}
+.metric strong{font:normal clamp(62px,6.3vw,98px)/1.06 var(--serif);letter-spacing:-.025em;display:flex;align-items:baseline;gap:.13em;margin-top:9px}
+.metric small{font:italic 26px var(--serif);color:#999}
+.digits{display:flex;overflow:hidden;line-height:1.08}
+.digit{display:flex;flex-direction:column;height:1.08em}
+.digit span{height:1.08em;text-align:center}
+.detail{display:grid;grid-template-columns:1.95fr 1fr;padding:57px 0 70px;gap:6%;align-items:start}
+.chapter{gap:12px;flex-wrap:wrap}
+h2{font:normal clamp(34px,3vw,45px)/1.1 var(--serif);letter-spacing:-.02em}
+#period{display:flex;gap:16px;color:#8b8b8b;font-size:12px}
+#period button{padding:7px 0;position:relative}
+#period [aria-pressed=true],#period button:hover{color:#fff}
+#period [aria-pressed=true]:after{content:'';position:absolute;inset:auto 0 2px;height:1px;background:currentColor}
+#activity,#weekdays{min-width:0;scroll-margin-top:24px}
+#chart{width:100%;height:205px;display:block;touch-action:pan-y;cursor:crosshair}
+.captions{color:var(--sub);font-size:12px;gap:8px;min-height:22px}
+#info{color:#fff;text-align:center}
+#distribution{display:flex;align-items:stretch;gap:4%;height:205px;padding:24px 0 19px}
+#distribution button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;color:#aaa;font-size:12px}
+#distribution i{display:block;width:65%;min-height:1px;background:#bcbcbc;transition:height .4s,background .25s}
+#distribution button:hover i,#distribution button:focus-visible i{background:#fff}
+#distribution button:hover,#distribution button:focus-visible{color:#fff}
+#distribution b{color:var(--white);font-weight:400}
+footer{border-top:1px solid var(--line);padding:26px 0 36px;color:#aaa;font-size:12px}
+footer em{font:italic 24px var(--serif);color:#ddd}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.15,.75,.25,1)}
+.reveal.seen{opacity:1;transform:none}
+@media(max-width:1040px){.wrap{width:88%}.detail{gap:5%;grid-template-columns:1.6fr 1fr}#chart,#distribution{height:185px}h1{font-size:12.6vw}}
+@media(max-width:820px){.detail{grid-template-columns:1fr;gap:46px;padding-block:42px}.metric small{font-size:21px}#intro{height:455px}.metric .label{font-size:11px}.metric:not(:first-child){padding-left:10%}.metric strong{font-size:55px}}
+@media(max-width:650px){.wrap{width:89%}header .wrap{height:63px}.brand{font-size:13px;gap:7px}.brand svg{width:33px}nav{font-size:12px;gap:17px}nav a:nth-child(2){display:none}#intro{height:auto;padding:47px 0 16px;display:block}.mainTitle{margin:0;width:100%}h1{font-size:clamp(80px,22.5vw,118px);margin:4px 0 16px}.divergence{font-size:10px;gap:12px}.divergence output{font-size:13px}.divergence:before{width:25px}.prompt{font-size:13px}#sculpture{inset:205px -5% 60px}.controls{position:relative;bottom:auto;justify-content:flex-end;margin-top:min(78vw,380px)}#scene{margin-right:auto}.scroll{display:none}#stats{grid-template-columns:1fr 1fr}.metric:nth-child(odd){padding-left:0}.metric:nth-child(3):before{display:none}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.metric{padding-block:21px}.metric strong{margin-top:5px}.metric .label{font-size:12px}#period{gap:11px}.captions{font-size:10px}#info{font-size:11px}.detail{gap:48px}h2{font-size:33px}#chart,#distribution{height:174px}.toplink{font-size:11px}}
+@media(max-width:380px){nav a:first-child{display:none}.metric strong{font-size:46px}.metric .label{font-size:11px}.captions{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:650px){#sculpture{top:calc(151px + clamp(80px,22.5vw,118px)*1.13);bottom:68px}.controls{margin-top:min(87vw,445px)}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top" aria-label="iamyoungHINA, top"><svg viewBox="0 0 48 28" aria-hidden="true">INFINITY_MARK</svg>iamyoungHINA</a>
+<nav><a href="#activity">Activity</a><a href="#weekdays">Weekdays</a><a href="https://github.com/iamyoungHINA" target="_blank" rel="noopener">GitHub <svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a></nav>
+</div></header>
+<main class="wrap">
+<section id="intro" aria-label="Profile">
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="mainTitle"><div class="prompt"><b>›</b> whoami</div><h1><span>Xiang</span> <span><i>Li</i></span></h1>
+<div class="divergence"><span id="readout">WORLD LINE</span><span class="sep"></span><output id="world">1.048596</output></div></div>
+<div id="sculpture" role="group" tabindex="0" aria-label="Interactive ASCII sculpture. Drag to explore daily contributions, click to change shape or use the arrow keys."></div>
+<a href="#stats" class="scroll"><svg width="14" height="20" viewBox="0 0 14 20"><path d="M7 1v17m-5-5 5 5 5-5"/></svg>SCROLL</a>
+<div class="controls"><output id="scene" aria-live="polite">infinity</output>
+<button id="pause" class="pause" aria-label="Pause flow" title="Pause flow"><svg width="16" height="16" viewBox="0 0 16 16"><path stroke-width="2.4" d="M5 3v10M11 3v10"/></svg></button>
+<button id="prev" aria-label="Previous shape" title="Previous shape"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M16 10H4m5-5-5 5 5 5"/></svg></button>
+<button id="next" aria-label="Next shape" title="Next shape"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button></div>
+</section>
+<section id="stats" aria-label="GitHub stats"></section>
+<div class="detail reveal">
+<section id="activity"><div class="chapter"><h2>Activity</h2><div id="period" aria-label="Weeks shown"><button data-weeks="4">4W</button><button data-weeks="8">8W</button><button data-weeks="12" aria-pressed="true">12W</button></div></div>
+<canvas id="chart" tabindex="0" role="slider" aria-label="Daily contributions" aria-valuemin="1"></canvas>
+<div class="captions"><time id="start"></time><output id="info" aria-live="polite"></output><time id="end"></time></div></section>
+<section id="weekdays"><h2>Weekdays</h2><div id="distribution"></div><output class="captions" id="weekdayInfo"></output></section>
+</div>
+<footer><em>Live and learn.</em><a href="#top" class="toplink">Back to top ↑</a></footer>
+</main><div id="cursor" aria-hidden="true"><span>Drag</span></div>
+<script>
+const calendar = DATA_STAMP;
+
+const $ = selector => document.querySelector(selector);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tau = Math.PI*2;
+const clamp = (v,min,max) => Math.min(max,Math.max(min,v));
+
+const dateFormat = new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'});
+function dateLabel(day){return dateFormat.format(new Date(day[0]));}
+function sizeCanvas(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2);
+  canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+  const ctx=canvas.getContext('2d');ctx.setTransform(d,0,0,d,0,0);
+  return {ctx,w,h};
+}
+SCULPTURE_CODE
+ANALYTICS_CODE
+</script>
+</body></html>
