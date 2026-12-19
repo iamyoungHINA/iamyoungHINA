@@ -21,10 +21,10 @@
 -->
 
 <div align="center">
-  <a href="https://cdn.jsdelivr.net/gh/iamyoungHINA/iamyoungHINA@e649f3461da3c061d8d7f6a4627d683fb92f9f39/assets/explore.svg" title="Explore daily contributions and languages">
+  <a href="https://cdn.jsdelivr.net/gh/iamyoungHINA/iamyoungHINA@1abf52a3d4426f5e60741d19e8c708ae0c769b66/assets/explore.svg" title="Explore daily contributions and languages">
     <picture>
-      <source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/iamyoungHINA/iamyoungHINA@e649f3461da3c061d8d7f6a4627d683fb92f9f39/assets/mobile.svg">
-      <img width="100%" src="https://cdn.jsdelivr.net/gh/iamyoungHINA/iamyoungHINA@e649f3461da3c061d8d7f6a4627d683fb92f9f39/assets/activity.svg" alt="12 weeks · 449 contributions · 30 active days · Go 60% · TypeScript 40% by repository">
+      <source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/iamyoungHINA/iamyoungHINA@1abf52a3d4426f5e60741d19e8c708ae0c769b66/assets/mobile.svg">
+      <img width="100%" src="https://cdn.jsdelivr.net/gh/iamyoungHINA/iamyoungHINA@1abf52a3d4426f5e60741d19e8c708ae0c769b66/assets/activity.svg" alt="12 weeks · 454 contributions · 31 active days · Go 60% · TypeScript 40% by repository">
     </picture>
   </a>
 </div>
